@@ -70,7 +70,7 @@ app.patch('/users/:id', async (req, body) => {
 
 app.get('/users', async (req, res) => {
     try {
-        if (!usersCollection) return res.status(500).send({ error: "Database not initialized" });
+        if (!usersCollection) return res.status(500).send({ error: "Database is not initialized" });
         const result = await usersCollection.find().toArray();
         res.send(result);
     } catch (error) {
